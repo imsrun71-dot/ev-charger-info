@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>전기차 충전기 설치 동의 안내 - 자주 묻는 질문</title>
+<style>
+  :root{
+    --ink:#1a2e2a;
+    --ink-soft:#4a5e58;
+    --paper:#f6f4ed;
+    --paper-raised:#ffffff;
+    --line:#d8d3c4;
+    --teal:#0f6e56;
+    --teal-deep:#04342c;
+    --teal-pale:#e1f5ee;
+    --amber:#ba7517;
+    --amber-pale:#faeeda;
+    --coral:#d85a30;
+    --coral-pale:#faece7;
+    --serif: "Malgun Gothic", "맑은 고딕", "Noto Sans KR", -apple-system, sans-serif;
+    --sans: "Malgun Gothic", "맑은 고딕", "Noto Sans KR", -apple-system, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:var(--sans);
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:680px;
+    margin:0 auto;
+    padding:0 20px 80px;
+  }
+  header.hero{
+    background:var(--teal-deep);
+    color:#eef6f2;
+    padding:48px 20px 36px;
+    text-align:center;
+    border-bottom:6px solid var(--teal);
+  }
+  header.hero .eyebrow{
+    font-size:13px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:#9ad6c0;
+    margin:0 0 10px;
+    font-weight:500;
+  }
+  header.hero h1{
+    font-family:var(--serif);
+    font-size:28px;
+    font-weight:700;
+    margin:0 0 12px;
+    line-height:1.4;
+  }
+  header.hero p{
+    font-size:15px;
+    color:#cfe7de;
+    margin:0;
+    max-width:480px;
+    margin:0 auto;
+  }
+  .badge-row{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    margin-top:18px;
+    flex-wrap:wrap;
+  }
+  .badge{
+    font-size:12.5px;
+    padding:6px 14px;
+    border:1px solid #2a5c4f;
+    border-radius:999px;
+    color:#cfe7de;
+    background:rgba(255,255,255,0.04);
+  }
+
+  section{margin-top:40px;}
+  h2.section-title{
+    font-family:var(--serif);
+    font-size:20px;
+    font-weight:700;
+    margin:0 0 4px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h2.section-title .num{
+    font-size:13px;
+    color:var(--teal);
+    border:1px solid var(--teal);
+    border-radius:50%;
+    width:24px;height:24px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    flex-shrink:0;
+  }
+  .section-sub{
+    font-size:14px;
+    color:var(--ink-soft);
+    margin:0 0 18px;
+  }
+
+  .value-card{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:20px;
+    margin-bottom:14px;
+  }
+  .value-card h3{
+    font-size:16px;
+    margin:0 0 6px;
+    font-weight:700;
+  }
+  .value-card p{
+    font-size:14px;
+    color:var(--ink-soft);
+    margin:0;
+  }
+  .value-card .tag{
+    display:inline-block;
+    font-size:11.5px;
+    font-weight:700;
+    color:var(--teal-deep);
+    background:var(--teal-pale);
+    border-radius:6px;
+    padding:3px 8px;
+    margin-bottom:10px;
+    letter-spacing:.02em;
+  }
+  .value-card.amber .tag{color:#5e3a08; background:var(--amber-pale);}
+  .value-card.coral .tag{color:#4a1b0c; background:var(--coral-pale);}
+
+  .source-note{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    border-left:3px solid var(--teal);
+    padding:8px 12px;
+    background:var(--teal-pale);
+    border-radius:0 8px 8px 0;
+    margin:14px 0;
+  }
+  .source-note a{color:var(--teal-deep); text-decoration:underline;}
+
+  .faq-item{
+    border-bottom:1px solid var(--line);
+    padding:18px 0;
+  }
+  .faq-item:first-child{padding-top:4px;}
+  .faq-q{
+    font-weight:700;
+    font-size:15px;
+    margin:0 0 6px;
+    display:flex;
+    gap:8px;
+  }
+  .faq-q .qmark{
+    color:var(--teal);
+    flex-shrink:0;
+  }
+  .faq-a{
+    font-size:14.5px;
+    color:var(--ink-soft);
+    margin:0;
+    padding-left:24px;
+  }
+  .faq-a strong{color:var(--ink); font-weight:700;}
+
+  .process-list{
+    list-style:none;
+    margin:0;padding:0;
+    counter-reset:step;
+  }
+  .process-list li{
+    counter-increment:step;
+    display:flex;
+    gap:14px;
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .process-list li:last-child{border-bottom:none;}
+  .process-list li::before{
+    content:counter(step);
+    flex-shrink:0;
+    width:28px;height:28px;
+    border-radius:50%;
+    background:var(--teal);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:13px;
+    font-weight:700;
+  }
+  .process-list .ptxt h4{
+    margin:0 0 3px;
+    font-size:14.5px;
+    font-weight:700;
+  }
+  .process-list .ptxt p{
+    margin:0;
+    font-size:13.5px;
+    color:var(--ink-soft);
+  }
+
+  footer{
+    margin-top:48px;
+    padding-top:24px;
+    border-top:1px solid var(--line);
+    font-size:12.5px;
+    color:var(--ink-soft);
+    text-align:center;
+  }
+  .closing{
+    background:var(--teal-pale);
+    border-radius:12px;
+    padding:22px;
+    text-align:center;
+    margin-top:40px;
+  }
+  .closing p{
+    margin:0;
+    font-size:15px;
+    color:var(--teal-deep);
+    font-weight:500;
+  }
+  .closing p.small{
+    font-size:13px;
+    font-weight:400;
+    margin-top:8px;
+    color:var(--ink-soft);
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="eyebrow">우리 빌라 전기차 충전기 설치 안내</p>
+  <h1>동의서에 대해 더 궁금하신가요?<br>여기서 자세히 안내드립니다</h1>
+  <p>비용 부담, 주차 공간, 화재 안전, 향후 매매·임대 영향까지<br>입주민들이 자주 묻는 질문을 모아 정리했습니다.</p>
+  <div class="badge-row">
+    <span class="badge">비용 무관</span>
+    <span class="badge">전력 별도 계량</span>
+    <span class="badge">한전 표준 절차</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <h2 class="section-title"><span class="num">1</span> 자주 묻는 질문</h2>
+    <p class="section-sub">동의 전, 입주민들이 가장 많이 궁금해하는 내용입니다</p>
+
+    <div class="faq-item">
+      <p class="faq-q"><span class="qmark">Q1.</span> 충전기 설치 비용을 다른 세대도 부담해야 하나요?</p>
+      <p class="faq-a">아닙니다. 설치 비용 및 사용 전기요금은 신청자가 부담하며, 다른 세대에 비용이 청구되지 않습니다.</p>
+    </div>
+
+    <div class="faq-item">
+      <p class="faq-q"><span class="qmark">Q2.</span> 공용 전기요금이 올라가나요?</p>
+      <p class="faq-a">아닙니다. 충전기 사용 전력은 별도로 계량되어 사용자가 부담하므로 공용 전기요금에는 영향이 없습니다.</p>
+    </div>
+
+    <div class="faq-item">
+      <p class="faq-q"><span class="qmark">Q3.</span> 주차 공간이 줄어드나요?</p>
+      <p class="faq-a">기존 주차 공간 내 설치를 검토하고 있으며, 전체 입주민의 주차 이용에 불편이 최소화되도록 진행할 예정입니다.</p>
+    </div>
+
+    <div class="faq-item">
+      <p class="faq-q"><span class="qmark">Q4.</span> 전기차가 없는데 왜 동의해야 하나요?</p>
+      <p class="faq-a">향후 본인 또는 가족이 전기차를 구매할 경우, <strong>이미 받아둔 동의서를 그대로 활용</strong>하여 별도 동의 절차 없이 충전기 설치가 가능해집니다. 한 번의 동의로 우리 빌라 전체의 편의성을 미리 갖춰두는 효과입니다.</p>
+    </div>
+
+    <div class="faq-item">
+      <p class="faq-q"><span class="qmark">Q5.</span> 나중에 집을 팔거나 세를 놓을 때 도움이 되나요?</p>
+      <p class="faq-a">네, 도움이 될 수 있습니다. 자세한 내용은 아래 <strong>'2. 매매·임대 시 어떤 점이 유리할까요'</strong> 항목을 참고해 주세요.</p>
+    </div>
+
+    <div class="faq-item">
+      <p class="faq-q"><span class="qmark">Q6.</span> 동의하면 책임이 발생하나요?</p>
+      <p class="faq-a">아닙니다. 동의는 충전기 설치에 대한 협조 의사를 표시하는 것이며, 비용 부담이나 법적 책임이 발생하지 않습니다.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title"><span class="num">2</span> 매매·임대 시 어떤 점이 유리할까요</h2>
+    <p class="section-sub">전기차 충전 인프라는 더 이상 '옵션'이 아닌 주거 선택의 기준이 되고 있습니다</p>
+
+    <div class="value-card">
+      <span class="tag">제도적 흐름</span>
+      <h3>신축 건물은 의무, 기존 건물은 점차 따라가는 추세</h3>
+      <p>정부는 신축 공동주택에 전기차 충전 인프라 설치를 의무화하고 있으며, 기존 건물에도 단계적으로 설치 의무를 확대해왔습니다. 충전 인프라를 미리 갖춘 빌라는 이러한 흐름에서 한 발 앞서 있는 셈입니다.</p>
+    </div>
+
+    <div class="value-card amber">
+      <span class="tag">실거주 만족도</span>
+      <h3>충전 인프라는 입주 만족도와 직결되는 요소</h3>
+      <p>최근에는 분양 단계부터 충전 인프라 구비 여부가 주요 홍보 요소로 다뤄질 만큼, 전기차 충전 가능 여부가 주거지 선택의 새로운 변수로 떠오르고 있습니다. 충전기가 없는 빌라보다, 이미 설치되어 있거나 설치 동의 기반이 마련된 빌라가 비교 우위를 가질 수 있습니다.</p>
+    </div>
+
+    <div class="value-card coral">
+      <span class="tag">절차상 이점</span>
+      <h3>매수자·임차인 입장에서는 '바로 설치 가능'이 큰 장점</h3>
+      <p>일반적으로 공동주택에서 전기차 충전기를 설치하려면 입주민 동의 절차를 새로 거쳐야 합니다. 이 동의서가 이미 마련되어 있다면, 다음 입주민(매수자·임차인)은 복잡한 동의 절차 없이 바로 충전기를 설치할 수 있습니다. 이는 매물 설명 시 "전기차 충전 설치 동의 완료"라는 구체적인 장점으로 어필할 수 있는 부분입니다.</p>
+    </div>
+
+    <div class="source-note">
+      참고: 환경부 무공해차 통합누리집 및 국토교통부 실거래가 공개시스템에서는 충전 인프라 구비 여부에 따른 단지별 실거래 동향을 확인할 수 있습니다. 충전 인프라는 자산 가치에 영향을 줄 수 있는 요소로 점차 인식되고 있습니다.
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title"><span class="num">3</span> 동의 후 진행 절차</h2>
+    <p class="section-sub">개인정보 제공 동의서를 작성하시면, 아래와 같이 진행됩니다</p>
+
+    <ol class="process-list">
+      <li>
+        <div class="ptxt">
+          <h4>개인정보 제공 동의서 작성</h4>
+          <p>성명, 연락처, 동·호수 등 한국전력공사(한전) 신청에 필요한 최소한의 정보를 작성합니다.</p>
+        </div>
+      </li>
+      <li>
+        <div class="ptxt">
+          <h4>한전 알림 발송 (카카오톡)</h4>
+          <p>작성하신 정보를 바탕으로 한국전력공사에서 카카오톡 알림을 발송합니다. 신청 진행 상황 확인 또는 본인 확인 절차일 수 있으니, 알림을 받으시면 내용을 확인해 주세요.</p>
+        </div>
+      </li>
+      <li>
+        <div class="ptxt">
+          <h4>전체 동의서 취합 및 설치 신청</h4>
+          <p>8세대 중 6세대(80%) 이상의 동의서가 모이면, 설치 업체를 통해 정식 설치 신청을 진행합니다.</p>
+        </div>
+      </li>
+      <li>
+        <div class="ptxt">
+          <h4>설치 및 안전 점검</h4>
+          <p>현장 점검, 배선 공사, 충전기 설치 순으로 진행되며, 안전 설비 관련 사항도 함께 확인합니다.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <div class="closing">
+    <p>한 번의 동의로, 우리 빌라는 앞으로도 계속 준비된 상태가 됩니다.</p>
+    <p class="small">추가로 궁금한 점은 엘리베이터 안내문에 기재된 연락처로 문의해 주세요.</p>
+  </div>
+
+  <footer>
+    본 안내문은 입주민 이해를 돕기 위해 작성되었으며, 실제 설치 조건 및 절차는 설치 업체·한국전력공사의 안내에 따라 달라질 수 있습니다.
+  </footer>
+
+</div>
+
+</body>
+</html>
